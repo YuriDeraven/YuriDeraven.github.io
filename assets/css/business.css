@@ -1,0 +1,59 @@
+/* Business systems lab + WhatsApp button */
+.lab-group { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; letter-spacing: -.02em; margin: 40px 0 16px; }
+.lab-group:first-of-type { margin-top: 8px; }
+.lab-group .mono { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-size: .72rem; color: var(--accent); background: var(--accent-soft); }
+
+.field textarea { width: 100%; resize: vertical; font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--text); background: var(--bg-alt); border: 1px solid var(--line-2); border-radius: 10px; padding: .65rem .8rem; }
+.field textarea:focus, .num:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.num { width: 100%; min-width: 0; font-family: var(--font-mono); font-size: .85rem; color: var(--text); background: var(--bg-alt); border: 1px solid var(--line-2); border-radius: 10px; padding: .55rem .7rem; letter-spacing: 0; text-transform: none; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row .btn { padding: .6rem .9rem; font-size: .8rem; }
+
+/* invoice */
+.inv { display: grid; grid-template-columns: 1.5fr .6fr 1fr; gap: 8px 10px; align-items: center; font-size: .86rem; }
+.inv .h { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sql-table.sum td { white-space: normal; }
+.sql-table .r { text-align: right; }
+.sql-table .tot td { font-weight: 600; color: var(--accent); background: var(--bg-alt); font-size: .85rem; }
+
+/* booking */
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.slot { font-family: var(--font-mono); font-size: .74rem; padding: .5rem 0; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg-alt); color: var(--text); transition: transform .2s var(--ease), border-color .2s, background-color .2s, color .2s; }
+.slot:not(:disabled):hover { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.slot.off { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.blist { display: grid; gap: 6px; font-size: .82rem; }
+.blist li { display: flex; align-items: center; gap: 12px; padding: .45rem .7rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); animation: panelIn .3s var(--ease); }
+.blist li .mono { color: var(--accent-2); font-size: .76rem; }
+.blist li span:nth-child(2) { flex: 1; color: var(--muted); }
+.blist .x { font: inherit; font-size: .7rem; padding: .2rem .55rem; border-radius: 7px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); }
+.blist .x:hover { color: var(--bad); border-color: var(--bad); }
+
+/* reconciliation */
+.st { display: inline-block; padding: .12rem .5rem; border-radius: 999px; font-size: .68rem; border: 1px solid currentColor; }
+.st-ok { color: var(--good); } .st-warn { color: var(--warn); } .st-bad { color: var(--bad); }
+.readout .dim { color: var(--muted); font-size: .8rem; }
+
+/* webhook log */
+.rlog .warn { color: var(--warn); }
+.rlog li span:last-child { white-space: normal; }
+
+/* access policy */
+.verdict { font-family: var(--font-mono); font-weight: 600; letter-spacing: .12em; text-align: center; padding: .9rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-alt); transition: color .25s, border-color .25s, background-color .25s; }
+.verdict.allow { color: var(--good); border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--bg-alt)); }
+.verdict.deny { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg-alt)); }
+.trace { display: grid; gap: 6px; font-size: .8rem; }
+.trace li { display: flex; gap: 10px; padding: .45rem .7rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); animation: panelIn .3s var(--ease); }
+.trace .ok span:first-child { color: var(--good); } .trace .bad span:first-child { color: var(--bad); }
+.trace li span:last-child { color: var(--muted); }
+
+/* floating WhatsApp button */
+.wa { position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 60; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px 0 14px; border-radius: 999px; background: #25d366; color: #06361a; font-weight: 600; font-size: .9rem; box-shadow: 0 14px 34px -10px rgba(37, 211, 102, .65), 0 0 0 1px rgba(255, 255, 255, .18) inset; transition: transform .35s var(--ease), box-shadow .35s, padding .35s var(--ease); }
+.wa svg { width: 26px; height: 26px; flex: none; }
+.wa::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #25d366; animation: waPulse 2.6s var(--ease) infinite; pointer-events: none; }
+.wa:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 40px -10px rgba(37, 211, 102, .8); }
+.btn-wa { background: #25d366; color: #06361a; border-color: transparent; }
+.btn-wa:hover { background: #3be07b; color: #06361a; }
+@keyframes waPulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.28); opacity: 0; } }
+@media (max-width: 640px) { .wa { padding: 0; width: 54px; justify-content: center; } .wa span { display: none; } .row2 { grid-template-columns: 1fr; } .inv { grid-template-columns: 1.2fr .6fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wa::before { animation: none; } }
